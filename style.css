@@ -1,0 +1,28 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+body {
+	font-family: "Inter", sans-serif;
+}
+.slide {
+	display: none;
+}
+.slide.active {
+	display: block;
+}
+.code-block {
+	background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+	border-left: 4px solid #3b82f6;
+}
+.result-table {
+	box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+.btn-primary {
+	background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+	transition: all 0.3s ease;
+}
+.btn-primary:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+}
+.progress-bar {
+	transition: width 0.3s ease;
+}

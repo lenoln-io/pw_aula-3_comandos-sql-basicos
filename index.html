@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Comandos SQL Básicos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <div class="container mx-auto px-4 py-6">
+      <!-- Header -->
+      <div class="text-center mb-8">
+        <h1 class="text-4xl font-bold text-gray-800 mb-2">
+          🗄️ Comandos SQL Básicos
+        </h1>
+
+        <!-- Progress Bar -->
+        <div class="mt-6 bg-gray-200 rounded-full h-3 max-w-md mx-auto">
+          <div
+            id="progressBar"
+            class="progress-bar bg-gradient-to-r from-blue-500 to-indigo-600 h-3 rounded-full"
+            style="width: 10%"
+          ></div>
+        </div>
+        <p class="text-sm text-gray-500 mt-2">
+          Slide <span id="currentSlide">1</span> de
+          <span id="totalSlides">10</span>
+        </p>
+      </div>
+
+      <!-- Navigation -->
+      <div class="flex justify-center mb-6 space-x-4">
+        <button
+          id="prevBtn"
+          class="px-6 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition-colors disabled:opacity-50"
+          disabled
+        >
+          ← Anterior
+        </button>
+        <button
+          id="nextBtn"
+          class="btn-primary px-6 py-2 text-white rounded-lg"
+        >
+          Próximo →
+        </button>
+      </div>
+
+      <!-- Slides Container -->
+      <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg p-8">
+        <!-- Slide 1: Introdução -->
+        <div class="slide active" id="slide1">
+          <h2 class="text-3xl font-bold text-center text-gray-800 mb-6">
+            🎯 O que é SQL?
+          </h2>
+          <div class="grid md:grid-cols-2 gap-8 items-center">
+            <div>
+              <div class="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-500">
+                <h3 class="text-xl font-semibold text-blue-800 mb-3">
+                  SQL significa:
+                </h3>
+                <p class="text-lg text-blue-700">
+                  <strong>S</strong>tructured <strong>Q</strong>uery
+                  <strong>L</strong>anguage
+                </p>
+                <p class="text-blue-600 mt-2">
+                  (Linguagem de Consulta Estruturada)
+                </p>
+              </div>
+              <div class="mt-6 space-y-3">
+                <div class="flex items-center space-x-3">
+                  <span class="text-2xl">💾</span>
+                  <span class="text-gray-700"
+                    >Linguagem para gerenciar bancos de dados</span
+                  >
+                </div>
+                <div class="flex items-center space-x-3">
+                  <span class="text-2xl">🔍</span>
+                  <span class="text-gray-700"
+                    >Permite consultar, inserir, atualizar e deletar dados</span
+                  >
+                </div>
+                <div class="flex items-center space-x-3">
+                  <span class="text-2xl">🌐</span>
+                  <span class="text-gray-700"
+                    >Padrão universal para bancos relacionais</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="text-center">
+              <div
+                class="bg-gradient-to-br from-indigo-500 to-purple-600 text-white p-8 rounded-xl"
+              >
+                <h3 class="text-2xl font-bold mb-4">Principais SGBDs</h3>
+                <div class="grid grid-cols-2 gap-4 text-sm">
+                  <div class="bg-white bg-opacity-20 p-3 rounded">MySQL</div>
+                  <div class="bg-white bg-opacity-20 p-3 rounded">
+                    PostgreSQL
+                  </div>
+                  <div class="bg-white bg-opacity-20 p-3 rounded">
+                    SQL Server
+                  </div>
+                  <div class="bg-white bg-opacity-20 p-3 rounded">Oracle</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2: SELECT -->
+        <div class="slide" id="slide2">
+          <h2 class="text-3xl font-bold text-center text-gray-800 mb-6">
+            🔍 SELECT - Consultando Dados
+          </h2>
+          <div class="space-y-6">
+            <div
+              class="bg-yellow-50 p-4 rounded-lg border-l-4 border-yellow-500"
+            >
+              <p class="text-yellow-800">
+                <strong>SELECT</strong> é o comando mais usado! Serve para
+                buscar dados nas tabelas.
+              </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <h3 class="text-xl font-semibold mb-3">💡 Sintaxe Básica:</h3>
+                <div class="code-block p-4 rounded-lg text-white">
+                  <code class="text-sm">
+                    SELECT coluna1, coluna2<br />
+                    FROM nome_tabela;<br /><br />
+                    -- Selecionar tudo:<br />
+                    SELECT * FROM nome_tabela;
+                  </code>
+                </div>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold mb-3">📋 Exemplo Prático:</h3>
+                <div class="code-block p-4 rounded-lg text-white mb-3">
+                  <code class="text-sm">
+                    SELECT nome, idade<br />
+                    FROM alunos;
+                  </code>
+                </div>
+                <div class="result-table bg-gray-50 p-3 rounded border">
+                  <div class="text-sm font-semibold text-gray-600 mb-2">
+                    Resultado:
+                  </div>
+                  <table class="w-full text-sm">
+                    <tr class="bg-blue-100">
+                      <th class="p-2 text-left">nome</th>
+                      <th class="p-2 text-left">idade</th>
+                    </tr>
+                    <tr>
+                      <td class="p-2">João</td>
+                      <td class="p-2">17</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2">Maria</td>
+                      <td class="p-2">16</td>
+                    </tr>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3: WHERE -->
+        <div class="slide" id="slide3">
+          <h2 class="text-3xl font-bold text-center text-gray-800 mb-6">
+            🎯 WHERE - Filtrando Dados
+          </h2>
+          <div class="space-y-6">
+            <div class="bg-green-50 p-4 rounded-lg border-l-4 border-green-500">
+              <p class="text-green-800">
+                <strong>WHERE</strong> permite filtrar registros com base em
+                condições específicas.
+              </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <h3 class="text-xl font-semibold mb-3">
+                  ⚡ Operadores Comuns:
+                </h3>
+                <div class="space-y-2 text-sm">
+                  <div class="flex justify-between bg-gray-50 p-2 rounded">
+                    <span class="font-mono">=</span>
+                    <span>Igual</span>
+                  </div>
+                  <div class="flex justify-between bg-gray-50 p-2 rounded">
+                    <span class="font-mono">!=, &lt;&gt;</span>
+                    <span>Diferente</span>
+                  </div>
+                  <div class="flex justify-between bg-gray-50 p-2 rounded">
+                    <span class="font-mono">&gt;, &lt;, &gt;=, &lt;=</span>
+                    <span>Comparação</span>
+                  </div>
+                  <div class="flex justify-between bg-gray-50 p-2 rounded">
+                    <span class="font-mono">LIKE</span>
+                    <span>Padrão de texto</span>
+                  </div>
+                  <div class="flex justify-between bg-gray-50 p-2 rounded">
+                    <span class="font-mono">IN</span>
+                    <span>Lista de valores</span>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold mb-3">📝 Exemplos:</h3>
+                <div class="space-y-3">
+                  <div class="code-block p-3 rounded text-white text-sm">
+                    <code>SELECT * FROM alunos<br />WHERE idade >= 18;</code>
+                  </div>
+                  <div class="code-block p-3 rounded text-white text-sm">
+                    <code
+                      >SELECT * FROM produtos<br />WHERE nome LIKE
+                      'Note%';</code
+                    >
+                  </div>
+                  <div class="code-block p-3 rounded text-white text-sm">
+                    <code
+                      >SELECT * FROM vendas<br />WHERE cidade IN ('SP',
+                      'RJ');</code
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 4: INSERT -->
+        <div class="slide" id="slide4">
+          <h2 class="text-3xl font-bold text-center text-gray-800 mb-6">
+            ➕ INSERT - Inserindo Dados
+          </h2>
+          <div class="space-y-6">
+            <div class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
+              <p class="text-blue-800">
+                <strong>INSERT</strong> adiciona novos registros (linhas) em uma
+                tabela.
+              </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <h3 class="text-xl font-semibold mb-3">📝 Sintaxe:</h3>
+                <div class="code-block p-4 rounded-lg text-white">
+                  <code class="text-sm">
+                    INSERT INTO nome_tabela<br />
+                    (coluna1, coluna2, coluna3)<br />
+                    VALUES<br />
+                    (valor1, valor2, valor3);
+                  </code>
+                </div>
+
+                <div
+                  class="mt-4 bg-yellow-50 p-3 rounded border-l-4 border-yellow-400"
+                >
+                  <p class="text-yellow-800 text-sm">
+                    <strong>⚠️ Dica:</strong> A ordem dos valores deve
+                    corresponder à ordem das colunas!
+                  </p>
+                </div>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold mb-3">🎯 Exemplo Prático:</h3>
+                <div class="code-block p-4 rounded-lg text-white mb-3">
+                  <code class="text-sm">
+                    INSERT INTO alunos<br />
+                    (nome, idade, curso)<br />
+                    VALUES<br />
+                    ('Ana Silva', 17, 'Informática');
+                  </code>
+                </div>
+
+                <h4 class="font-semibold mb-2">
+                  Inserindo múltiplos registros:
+                </h4>
+                <div class="code-block p-4 rounded-lg text-white text-sm">
+                  <code>
+                    INSERT INTO alunos<br />
+                    (nome, idade, curso)<br />
+                    VALUES<br />
+                    ('Pedro', 16, 'Informática'),<br />
+                    ('Carla', 18, 'Eletrônica');
+                  </code>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 5: UPDATE -->
+        <div class="slide" id="slide5">
+          <h2 class="text-3xl font-bold text-center text-gray-800 mb-6">
+            ✏️ UPDATE - Atualizando Dados
+          </h2>
+          <div class="space-y-6">
+            <div
+              class="bg-orange-50 p-4 rounded-lg border-l-4 border-orange-500"
+            >
+              <p class="text-orange-800">
+                <strong>UPDATE</strong> modifica dados existentes em uma tabela.
+              </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <h3 class="text-xl font-semibold mb-3">📝 Sintaxe:</h3>
+                <div class="code-block p-4 rounded-lg text-white">
+                  <code class="text-sm">
+                    UPDATE nome_tabela<br />
+                    SET coluna1 = valor1,<br />
+                    &nbsp;&nbsp;&nbsp;&nbsp;coluna2 = valor2<br />
+                    WHERE condição;
+                  </code>
+                </div>
+
+                <div
+                  class="mt-4 bg-red-50 p-3 rounded border-l-4 border-red-400"
+                >
+                  <p class="text-red-800 text-sm">
+                    <strong>⚠️ CUIDADO:</strong> Sempre use WHERE! Sem ele,
+                    TODOS os registros serão alterados!
+                  </p>
+                </div>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold mb-3">🎯 Exemplos:</h3>
+                <div class="space-y-3">
+                  <div>
+                    <p class="text-sm text-gray-600 mb-1">
+                      Atualizar idade de um aluno:
+                    </p>
+                    <div class="code-block p-3 rounded text-white text-sm">
+                      <code>
+                        UPDATE alunos<br />
+                        SET idade = 18<br />
+                        WHERE nome = 'João';
+                      </code>
+                    </div>
+                  </div>
+
+                  <div>
+                    <p class="text-sm text-gray-600 mb-1">
+                      Atualizar múltiplas colunas:
+                    </p>
+                    <div class="code-block p-3 rounded text-white text-sm">
+                      <code>
+                        UPDATE produtos<br />
+                        SET preco = 1500.00,<br />
+                        &nbsp;&nbsp;&nbsp;&nbsp;categoria = 'Premium'<br />
+                        WHERE id = 10;
+                      </code>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 6: DELETE -->
+        <div class="slide" id="slide6">
+          <h2 class="text-3xl font-bold text-center text-gray-800 mb-6">
+            🗑️ DELETE - Removendo Dados
+          </h2>
+          <div class="space-y-6">
+            <div class="bg-red-50 p-4 rounded-lg border-l-4 border-red-500">
+              <p class="text-red-800">
+                <strong>DELETE</strong> remove registros de uma tabela.
+                <strong>Use com muito cuidado!</strong>
+              </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <h3 class="text-xl font-semibold mb-3">📝 Sintaxe:</h3>
+                <div class="code-block p-4 rounded-lg text-white">
+                  <code class="text-sm">
+                    DELETE FROM nome_tabela<br />
+                    WHERE condição;
+                  </code>
+                </div>
+
+                <div class="mt-4 space-y-3">
+                  <div class="bg-red-100 p-3 rounded border-l-4 border-red-500">
+                    <p class="text-red-800 text-sm">
+                      <strong>🚨 PERIGO:</strong> DELETE sem WHERE apaga TODA a
+                      tabela!
+                    </p>
+                  </div>
+
+                  <div
+                    class="bg-blue-100 p-3 rounded border-l-4 border-blue-500"
+                  >
+                    <p class="text-blue-800 text-sm">
+                      <strong>💡 Dica:</strong> Sempre teste com SELECT
+                      primeiro!
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold mb-3">🎯 Exemplos Seguros:</h3>
+                <div class="space-y-4">
+                  <div>
+                    <p class="text-sm text-gray-600 mb-1">
+                      1. Primeiro, veja o que será deletado:
+                    </p>
+                    <div class="code-block p-3 rounded text-white text-sm">
+                      <code>
+                        SELECT * FROM alunos<br />
+                        WHERE idade < 16;
+                      </code>
+                    </div>
+                  </div>
+
+                  <div>
+                    <p class="text-sm text-gray-600 mb-1">
+                      2. Depois, delete com segurança:
+                    </p>
+                    <div class="code-block p-3 rounded text-white text-sm">
+                      <code>
+                        DELETE FROM alunos<br />
+                        WHERE idade < 16;
+                      </code>
+                    </div>
+                  </div>
+
+                  <div>
+                    <p class="text-sm text-gray-600 mb-1">
+                      Deletar por ID específico:
+                    </p>
+                    <div class="code-block p-3 rounded text-white text-sm">
+                      <code>
+                        DELETE FROM produtos<br />
+                        WHERE id = 25;
+                      </code>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 7: ORDER BY -->
+        <div class="slide" id="slide7">
+          <h2 class="text-3xl font-bold text-center text-gray-800 mb-6">
+            📊 ORDER BY - Ordenando Resultados
+          </h2>
+          <div class="space-y-6">
+            <div
+              class="bg-purple-50 p-4 rounded-lg border-l-4 border-purple-500"
+            >
+              <p class="text-purple-800">
+                <strong>ORDER BY</strong> organiza os resultados em ordem
+                crescente ou decrescente.
+              </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <h3 class="text-xl font-semibold mb-3">📝 Sintaxe:</h3>
+                <div class="code-block p-4 rounded-lg text-white">
+                  <code class="text-sm">
+                    SELECT colunas<br />
+                    FROM tabela<br />
+                    ORDER BY coluna ASC|DESC;
+                  </code>
+                </div>
+
+                <div class="mt-4 space-y-2">
+                  <div
+                    class="flex items-center space-x-3 bg-gray-50 p-2 rounded"
+                  >
+                    <span
+                      class="font-mono text-sm bg-green-200 px-2 py-1 rounded"
+                      >ASC</span
+                    >
+                    <span class="text-sm">Crescente (padrão)</span>
+                  </div>
+                  <div
+                    class="flex items-center space-x-3 bg-gray-50 p-2 rounded"
+                  >
+                    <span class="font-mono text-sm bg-red-200 px-2 py-1 rounded"
+                      >DESC</span
+                    >
+                    <span class="text-sm">Decrescente</span>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold mb-3">🎯 Exemplos:</h3>
+                <div class="space-y-3">
+                  <div>
+                    <p class="text-sm text-gray-600 mb-1">
+                      Ordenar por nome (A-Z):
+                    </p>
+                    <div class="code-block p-3 rounded text-white text-sm">
+                      <code>
+                        SELECT * FROM alunos<br />
+                        ORDER BY nome ASC;
+                      </code>
+                    </div>
+                  </div>
+
+                  <div>
+                    <p class="text-sm text-gray-600 mb-1">
+                      Ordenar por idade (maior primeiro):
+                    </p>
+                    <div class="code-block p-3 rounded text-white text-sm">
+                      <code>
+                        SELECT * FROM alunos<br />
+                        ORDER BY idade DESC;
+                      </code>
+                    </div>
+                  </div>
+
+                  <div>
+                    <p class="text-sm text-gray-600 mb-1">Múltiplas colunas:</p>
+                    <div class="code-block p-3 rounded text-white text-sm">
+                      <code>
+                        SELECT * FROM alunos<br />
+                        ORDER BY curso ASC, idade DESC;
+                      </code>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 8: LIMIT -->
+        <div class="slide" id="slide8">
+          <h2 class="text-3xl font-bold text-center text-gray-800 mb-6">
+            🔢 LIMIT - Limitando Resultados
+          </h2>
+          <div class="space-y-6">
+            <div
+              class="bg-indigo-50 p-4 rounded-lg border-l-4 border-indigo-500"
+            >
+              <p class="text-indigo-800">
+                <strong>LIMIT</strong> controla quantos registros serão
+                retornados na consulta.
+              </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <h3 class="text-xl font-semibold mb-3">📝 Sintaxe:</h3>
+                <div class="code-block p-4 rounded-lg text-white">
+                  <code class="text-sm">
+                    SELECT colunas<br />
+                    FROM tabela<br />
+                    LIMIT número;
+                  </code>
+                </div>
+
+                <div class="mt-4">
+                  <h4 class="font-semibold mb-2">
+                    Com OFFSET (pular registros):
+                  </h4>
+                  <div class="code-block p-3 rounded-lg text-white text-sm">
+                    <code> LIMIT número OFFSET pular; </code>
+                  </div>
+                </div>
+
+                <div
+                  class="mt-4 bg-blue-50 p-3 rounded border-l-4 border-blue-400"
+                >
+                  <p class="text-blue-800 text-sm">
+                    <strong>💡 Útil para:</strong> Paginação, testes,
+                    performance
+                  </p>
+                </div>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold mb-3">
+                  🎯 Exemplos Práticos:
+                </h3>
+                <div class="space-y-4">
+                  <div>
+                    <p class="text-sm text-gray-600 mb-1">
+                      Top 5 alunos mais velhos:
+                    </p>
+                    <div class="code-block p-3 rounded text-white text-sm">
+                      <code>
+                        SELECT nome, idade FROM alunos<br />
+                        ORDER BY idade DESC<br />
+                        LIMIT 5;
+                      </code>
+                    </div>
+                  </div>
+
+                  <div>
+                    <p class="text-sm text-gray-600 mb-1">
+                      Paginação (página 2, 10 por página):
+                    </p>
+                    <div class="code-block p-3 rounded text-white text-sm">
+                      <code>
+                        SELECT * FROM produtos<br />
+                        ORDER BY nome<br />
+                        LIMIT 10 OFFSET 10;
+                      </code>
+                    </div>
+                  </div>
+
+                  <div class="bg-yellow-50 p-3 rounded">
+                    <p class="text-yellow-800 text-sm">
+                      <strong>📊 Exemplo de Paginação:</strong>
+                    </p>
+                    <ul class="text-xs mt-1 space-y-1">
+                      <li>Página 1: LIMIT 10 OFFSET 0</li>
+                      <li>Página 2: LIMIT 10 OFFSET 10</li>
+                      <li>Página 3: LIMIT 10 OFFSET 20</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 9: Exercício Prático -->
+        <div class="slide" id="slide9">
+          <h2 class="text-3xl font-bold text-center text-gray-800 mb-6">
+            🎮 Exercício Prático
+          </h2>
+          <div class="space-y-6">
+            <div class="bg-green-50 p-4 rounded-lg border-l-4 border-green-500">
+              <p class="text-green-800">
+                Vamos praticar com uma tabela de <strong>estudantes</strong>!
+              </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <h3 class="text-xl font-semibold mb-3">
+                  📋 Tabela: estudantes
+                </h3>
+                <div class="result-table bg-gray-50 p-4 rounded border">
+                  <table class="w-full text-sm">
+                    <tr class="bg-blue-100">
+                      <th class="p-2 text-left">id</th>
+                      <th class="p-2 text-left">nome</th>
+                      <th class="p-2 text-left">idade</th>
+                      <th class="p-2 text-left">curso</th>
+                      <th class="p-2 text-left">nota</th>
+                    </tr>
+                    <tr>
+                      <td class="p-2">1</td>
+                      <td class="p-2">Ana</td>
+                      <td class="p-2">17</td>
+                      <td class="p-2">Informática</td>
+                      <td class="p-2">8.5</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2">2</td>
+                      <td class="p-2">Bruno</td>
+                      <td class="p-2">16</td>
+                      <td class="p-2">Eletrônica</td>
+                      <td class="p-2">7.2</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2">3</td>
+                      <td class="p-2">Carla</td>
+                      <td class="p-2">18</td>
+                      <td class="p-2">Informática</td>
+                      <td class="p-2">9.1</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2">4</td>
+                      <td class="p-2">Diego</td>
+                      <td class="p-2">17</td>
+                      <td class="p-2">Mecânica</td>
+                      <td class="p-2">6.8</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2">5</td>
+                      <td class="p-2">Elena</td>
+                      <td class="p-2">16</td>
+                      <td class="p-2">Informática</td>
+                      <td class="p-2">8.9</td>
+                    </tr>
+                  </table>
+                </div>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold mb-3">🎯 Desafios:</h3>
+                <div class="space-y-4">
+                  <div class="bg-white p-4 rounded border-l-4 border-blue-400">
+                    <p class="font-semibold text-blue-800 mb-2">
+                      1. Consulta Básica
+                    </p>
+                    <p class="text-sm text-gray-600">
+                      Mostre nome e nota de todos os estudantes
+                    </p>
+                    <button
+                      onclick="_toggleAnswer(1)"
+                      class="mt-2 text-xs bg-blue-100 px-3 py-1 rounded hover:bg-blue-200"
+                    >
+                      Ver Resposta
+                    </button>
+                    <div
+                      id="answer1"
+                      class="hidden mt-2 code-block p-2 rounded text-white text-xs"
+                    >
+                      <code>SELECT nome, nota FROM estudantes;</code>
+                    </div>
+                  </div>
+
+                  <div class="bg-white p-4 rounded border-l-4 border-green-400">
+                    <p class="font-semibold text-green-800 mb-2">
+                      2. Filtro com WHERE
+                    </p>
+                    <p class="text-sm text-gray-600">
+                      Estudantes do curso de Informática
+                    </p>
+                    <button
+                      onclick="_toggleAnswer(2)"
+                      class="mt-2 text-xs bg-green-100 px-3 py-1 rounded hover:bg-green-200"
+                    >
+                      Ver Resposta
+                    </button>
+                    <div
+                      id="answer2"
+                      class="hidden mt-2 code-block p-2 rounded text-white text-xs"
+                    >
+                      <code
+                        >SELECT * FROM estudantes WHERE curso =
+                        'Informática';</code
+                      >
+                    </div>
+                  </div>
+
+                  <div
+                    class="bg-white p-4 rounded border-l-4 border-purple-400"
+                  >
+                    <p class="font-semibold text-purple-800 mb-2">
+                      3. Ordenação
+                    </p>
+                    <p class="text-sm text-gray-600">Top 3 melhores notas</p>
+                    <button
+                      onclick="_toggleAnswer(3)"
+                      class="mt-2 text-xs bg-purple-100 px-3 py-1 rounded hover:bg-purple-200"
+                    >
+                      Ver Resposta
+                    </button>
+                    <div
+                      id="answer3"
+                      class="hidden mt-2 code-block p-2 rounded text-white text-xs"
+                    >
+                      <code
+                        >SELECT nome, nota FROM estudantes ORDER BY nota DESC
+                        LIMIT 3;</code
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 10: Resumo -->
+        <div class="slide" id="slide10">
+          <h2 class="text-3xl font-bold text-center text-gray-800 mb-6">
+            🎓 Resumo dos Comandos
+          </h2>
+          <div class="space-y-6">
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="space-y-4">
+                <div
+                  class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500"
+                >
+                  <h3 class="font-bold text-blue-800 mb-2">🔍 SELECT</h3>
+                  <p class="text-sm text-blue-700">
+                    Consulta dados das tabelas
+                  </p>
+                  <code class="text-xs bg-blue-100 px-2 py-1 rounded mt-1 block"
+                    >SELECT * FROM tabela;</code
+                  >
+                </div>
+
+                <div
+                  class="bg-green-50 p-4 rounded-lg border-l-4 border-green-500"
+                >
+                  <h3 class="font-bold text-green-800 mb-2">➕ INSERT</h3>
+                  <p class="text-sm text-green-700">Adiciona novos registros</p>
+                  <code
+                    class="text-xs bg-green-100 px-2 py-1 rounded mt-1 block"
+                    >INSERT INTO tabela VALUES (...);</code
+                  >
+                </div>
+
+                <div
+                  class="bg-orange-50 p-4 rounded-lg border-l-4 border-orange-500"
+                >
+                  <h3 class="font-bold text-orange-800 mb-2">✏️ UPDATE</h3>
+                  <p class="text-sm text-orange-700">
+                    Modifica dados existentes
+                  </p>
+                  <code
+                    class="text-xs bg-orange-100 px-2 py-1 rounded mt-1 block"
+                    >UPDATE tabela SET coluna = valor;</code
+                  >
+                </div>
+              </div>
+
+              <div class="space-y-4">
+                <div class="bg-red-50 p-4 rounded-lg border-l-4 border-red-500">
+                  <h3 class="font-bold text-red-800 mb-2">🗑️ DELETE</h3>
+                  <p class="text-sm text-red-700">
+                    Remove registros (cuidado!)
+                  </p>
+                  <code class="text-xs bg-red-100 px-2 py-1 rounded mt-1 block"
+                    >DELETE FROM tabela WHERE ...;</code
+                  >
+                </div>
+
+                <div
+                  class="bg-purple-50 p-4 rounded-lg border-l-4 border-purple-500"
+                >
+                  <h3 class="font-bold text-purple-800 mb-2">📊 ORDER BY</h3>
+                  <p class="text-sm text-purple-700">Ordena resultados</p>
+                  <code
+                    class="text-xs bg-purple-100 px-2 py-1 rounded mt-1 block"
+                    >ORDER BY coluna ASC/DESC;</code
+                  >
+                </div>
+
+                <div
+                  class="bg-indigo-50 p-4 rounded-lg border-l-4 border-indigo-500"
+                >
+                  <h3 class="font-bold text-indigo-800 mb-2">🔢 LIMIT</h3>
+                  <p class="text-sm text-indigo-700">
+                    Limita quantidade de resultados
+                  </p>
+                  <code
+                    class="text-xs bg-indigo-100 px-2 py-1 rounded mt-1 block"
+                    >LIMIT 10 OFFSET 5;</code
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="bg-gradient-to-r from-blue-500 to-purple-600 text-white p-6 rounded-xl text-center"
+            >
+              <h3 class="text-2xl font-bold mb-3">🚀 Próxima Aula</h3>
+              <div class="grid md:grid-cols-3 gap-4 text-sm">
+                <div class="bg-white bg-opacity-20 p-3 rounded">
+                  <strong>Extensões de Conexão</strong><br />
+                  <div>- MySQLi (MySQL Improved)</div>
+                  <div>- PDO (PHP Data Objects)</div>
+                </div>
+                <div class="bg-white bg-opacity-20 p-3 rounded">
+                  <strong>Estabelecendo Conexão</strong><br />
+                  <div>- Parâmetros de conexão</div>
+                  <div>- Tratamento de erros</div>
+                  <div>- Boas práticas de segurança</div>
+                </div>
+                <div class="bg-white bg-opacity-20 p-3 rounded">
+                  <strong>Configuração de Ambiente</strong><br />
+                  <div>- Arquivo de configuração</div>
+                  <div>- Variáveis de ambiente</div>
+                  <div>- Separação de credenciais</div>
+                </div>
+              </div>
+              <p class="mt-4 text-lg">Continue praticando! 💪</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
